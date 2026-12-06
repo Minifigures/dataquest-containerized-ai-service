@@ -5,7 +5,7 @@ services:
       - "${HOST_PORT:-8000}:8000"
     environment:
       PORT: 8000
-      DATABASE_URL: postgresql+psycopg://appuser:${POSTGRES_PASSWORD:-devpassword}@db:5432/optimizer
+      DATABASE_URL: postgresql+psycopg://appuser:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db:5432/optimizer
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       MODEL: ${MODEL:-gpt-4o-mini}
     depends_on:
@@ -23,7 +23,7 @@ services:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: appuser
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
       POSTGRES_DB: optimizer
     volumes:
       - pgdata:/var/lib/postgresql/data

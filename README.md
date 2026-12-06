@@ -8,6 +8,7 @@ via Compose, and the two changes that decide whether a deploy succeeds.
 ```
 python3 -m pytest test_app.py -v      # 35 tests, no DB, no key, no network
 python3 benchmark_async.py            # measures the async trap, below
+cp .env.example .env                  # then set POSTGRES_PASSWORD (required)
 docker compose up --build             # the full stack
 curl localhost:8000/health
 curl -X POST localhost:8000/optimize \
