@@ -4,3 +4,8 @@ __pycache__/
 .pytest_cache/
 *.db
 _benchmark_server.py
+
+# Secrets
+.env.local
+*.pem
+*.key
